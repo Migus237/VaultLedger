@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VaultLedger</title>
+    <link rel="stylesheet" href="/src/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background min-h-screen flex font-['Plus_Jakarta_Sans']">
+    <!-- Left Side: Hero (Desktop Only) -->
+    <div class="hidden lg:flex w-1/2 bg-primary relative overflow-hidden items-center justify-center p-12">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,100 C20,80 40,80 60,100 C80,120 100,120 120,100" stroke="black" stroke-width="0.5" fill="none" />
+                <path d="M0,90 C20,70 40,70 60,90 C80,110 100,110 120,90" stroke="black" stroke-width="0.5" fill="none" />
+                <path d="M0,80 C20,60 40,60 60,80 C80,100 100,100 120,80" stroke="black" stroke-width="0.5" fill="none" />
+            </svg>
+        </div>
+        <div class="relative z-10 text-gray-900 max-w-lg">
+            <h2 class="text-5xl font-extrabold leading-tight mb-6">Controle financeiro levado a sério.</h2>
+            <p class="text-lg opacity-80 leading-relaxed mb-8">Gestão de despesas, metas e investimentos em um só lugar. Seguro, intuitivo e completo.</p>
+            <div class="flex gap-4">
+                <div class="bg-white/20 backdrop-blur-md p-4 rounded-2xl border border-black/10">
+                    <p class="text-2xl font-bold">100k+</p>
+                    <p class="text-xs opacity-70">Usuários</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md p-4 rounded-2xl border border-black/10">
+                    <p class="text-2xl font-bold">R$ 2Bi+</p>
+                    <p class="text-xs opacity-70">Gerenciados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 relative">
+        <!-- Back Button -->
+        <a href="/index.html" class="absolute top-8 left-8 p-3 bg-white hover:bg-gray-50 border border-border rounded-xl text-text-muted hover:text-primary transition-all flex items-center justify-center shadow-sm group">
+            <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i>
+        </a>
+
+        <div class="w-full max-w-md animate-in fade-in zoom-in duration-500">
+            <div class="mb-10 lg:hidden text-center">
+                <div class="inline-flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-gray-900">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter text-text-main">VaultLedger</span>
+                </div>
+            </div>
+
+            <h1 class="text-3xl font-extrabold text-text-main mb-2">Bem-vindo de volta!</h1>
+            <p class="text-text-muted mb-8">Acesse sua conta para gerenciar seu patrimônio.</p>
+
+            <form id="loginForm" class="space-y-5">
+                <div id="formError" class="p-3 bg-red-50 border border-red-200 text-red-600 text-xs font-semibold rounded-xl hidden animate-in fade-in duration-300">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        <span id="formErrorMessage"></span>
+                    </div>
+                </div>
+                <div class="space-y-1.5 focus-within:text-primary-hover transition-colors">
+                    <label for="email" class="block text-sm font-semibold text-text-muted">E-mail</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-primary-hover"></i>
+                        <input type="email" id="email" name="email" class="input-field pl-11 py-3 text-base" placeholder="exemplo@vaultledger.com" required>
+                    </div>
+                    <p id="emailError" class="text-xs text-danger hidden">Por favor, insira um e-mail válido.</p>
+                </div>
+
+                <div class="space-y-1.5 focus-within:text-primary transition-colors">
+                    <div class="flex items-center justify-between">
+                        <label for="password" class="block text-sm font-semibold text-text-muted">Senha</label>
+                        <button type="button" id="forgotPasswordBtn" class="text-xs font-bold text-primary hover:text-primary-hover transition-colors">Esqueceu a senha?</button>
+                    </div>
+                    <div class="relative">
+                        <i data-lucide="lock" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+                        <input type="password" id="password" name="password" class="input-field pl-11 py-3 text-base" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="rememberMe" name="rememberMe" class="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary">
+                    <label for="rememberMe" class="ml-2.5 block text-sm font-medium text-text-muted">Lembrar-me neste dispositivo</label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-primary w-full py-3.5 text-base flex items-center justify-center gap-2 group shadow-lg shadow-primary/20">
+                    <span>Entrar na conta</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 text-center border-t border-border pt-8">
+                <p class="text-sm text-text-muted">
+                    Não tem uma conta? 
+                    <a href="/pages/register.html" class="font-bold text-primary hover:text-primary-hover transition-colors underline underline-offset-4">Crie uma agora</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="forgotPasswordModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-8 w-full max-w-sm shadow-2xl animate-in zoom-in duration-300">
+            <h3 class="text-xl font-bold mb-4">Recuperar Senha</h3>
+            <p class="text-sm text-text-muted mb-6">Enviaremos um link de recuperação para o seu e-mail cadastrado.</p>
+            <input type="email" id="recoveryEmail" class="input-field mb-6" placeholder="Digite seu e-mail">
+            <div class="flex gap-3">
+                <button id="closeModalBtn" class="flex-1 py-3 text-sm font-bold text-text-muted hover:bg-gray-50 rounded-xl transition-colors">Cancelar</button>
+                <button id="sendRecoveryBtn" class="flex-1 btn-primary text-sm">Enviar link</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { loginUser } from '/js/api.js';
+        
+        lucide.createIcons();
+
+        const loginForm = document.getElementById('loginForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const emailInput = document.getElementById('email');
+        const emailError = document.getElementById('emailError');
+
+        // Real-time validation
+        emailInput.addEventListener('input', () => {
+            const isValid = emailInput.checkValidity();
+            if (emailInput.value && !isValid) {
+                emailError.classList.remove('hidden');
+                emailInput.classList.add('border-danger');
+            } else {
+                emailError.classList.add('hidden');
+                emailInput.classList.remove('border-danger');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = e.target.email.value;
+            const password = e.target.password.value;
+            const rememberMe = e.target.rememberMe.checked;
+            
+            try {
+                submitBtn.disabled = true;
+                const originalContent = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>Carregando...</span>';
+                lucide.createIcons();
+                
+                await loginUser(email, password, rememberMe);
+                window.location.href = '/pages/dashboard.html';
+            } catch (error) {
+                const errorDiv = document.getElementById('formError');
+                const errorMessage = document.getElementById('formErrorMessage');
+                errorDiv.classList.remove('hidden');
+                errorMessage.textContent = error.message;
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Entrar na conta</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+                lucide.createIcons();
+            }
+        });
+
+        // Forgot Password Logic
+        const modal = document.getElementById('forgotPasswordModal');
+        document.getElementById('forgotPasswordBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+        document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+        document.getElementById('sendRecoveryBtn').addEventListener('click', () => {
+            const email = document.getElementById('recoveryEmail').value;
+            if (email) {
+                const errorDiv = document.getElementById('formError');
+                const errorMessage = document.getElementById('formErrorMessage');
+                errorDiv.classList.remove('hidden', 'bg-red-50', 'text-red-600', 'border-red-200');
+                errorDiv.classList.add('bg-blue-50', 'text-blue-600', 'border-blue-200');
+                errorMessage.textContent = 'Se o e-mail estiver cadastrado, você receberá instruções de recuperação.';
+                modal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
